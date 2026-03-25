@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+.qr-box {
+    margin-top: 20px;
+}
+
+#downloadBtn {
+    margin-top: 10px;
+    display: none;
+    background: #00ffcc;
+}
+
+#downloadBtn:hover {
+    background: #00ddb3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>QR Code Generator</h1>
+
+    <input type="text" id="qrText" placeholder="Enter text or URL">
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div class="qr-box">
+        <img id="qrImage" src="" alt="">
+        <button id="downloadBtn" onclick="downloadQR()">Download QR</button>
+    </div>
+</div>
+
+<!-- QR API -->
+<script src="https://api.qrserver.com/v1/create-qr-code/?size=200x200"></script>
+
+<script>
+function generateQR() {
+    let text = document.getElementById("qrText").value;
+    let qrImage = document.getElementById("qrImage");
+    let downloadBtn = document.getElementById("downloadBtn");
+
+    if(text === "") {
+        alert("Please enter text!");
+        return;
+    }
+
+    let url = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${text}`;
+    qrImage.src = url;
+
+    downloadBtn.style.display = "block";
+}
+
+function downloadQR() {
+    let img = document.getElementById("qrImage").src;
+
+    let link = document.createElement('a');
+    link.href = img;
+    link.download = "qr-code.png";
+    link.click();
+}
+</script>
+
+</body>
+</html>
